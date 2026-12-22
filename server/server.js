@@ -13,14 +13,16 @@ const app = express()
 await connectDB()
 
 //Stripe webhooks
-app.post('/api/stripe', express.raw({type: 'application/json'}), stripeWebhooks)
+app.post('/api/stripe', express.raw({ type: 'application/json' }), stripeWebhooks)
 
 //Middleware
-app.use(cors())
+const allowedOrigin = process.env.CLIENT_URL || 'http://localhost:5173'
+app.use(cors({ origin: allowedOrigin }))
 app.use(express.json())
+app.use(express.urlencoded({ extended: true }))
 
 //Routes
-app.get('/', (req, res)=> res.send('Server is Live!'))
+app.get('/', (req, res) => res.send('Server is Live!'))
 app.use('/api/user', userRouter)
 app.use('/api/chat', chatRouter)
 app.use('/api/message', messageRouter)
@@ -29,6 +31,10 @@ app.use('/api/credit', creditRouter)
 
 const PORT = process.env.PORT || 3000
 
-app.listen(PORT, ()=>{
-    console.log(`Server is running on port ${PORT}`);
-})
+if (process.env.VERCEL !== '1') {
+    app.listen(PORT, () => {
+        console.log(`Server is running on port ${PORT}`);
+    })
+}
+
+export default app

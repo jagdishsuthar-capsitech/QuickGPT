@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { useAppContext } from '../context/AppContext'
+import { useAppContext } from '../context/useAppContext'
 import { assets } from '../assets/assets'
 import moment from 'moment'
 import toast from 'react-hot-toast'
@@ -19,9 +19,9 @@ const Sidebar = ({ isMenuOpen, setIsMenuOpen }) => {
     try {
       e.stopPropagation()
       const confirm = window.confirm('Are you sure you want to delete this chat?')
-      if(!confirm) return
-      const { data } = await axios.post('/api/chat/delete', {chatId}, {headers: { Authorization: token }})
-      if(data.success){
+      if (!confirm) return
+      const { data } = await axios.post('/api/chat/delete', { chatId }, { headers: { Authorization: token } })
+      if (data.success) {
         setChats(prev => prev.filter(chat => chat._id !== chatId))
         await fetchUsersChats()
         toast.success(data.message)
@@ -32,7 +32,7 @@ const Sidebar = ({ isMenuOpen, setIsMenuOpen }) => {
   }
 
   return (
-    <div className={`flex flex-col h-screen min-w-72 p-5 dark:bg-gradient-to-b from-[#242124]/30 to-[#000000]/30 border-r border-[#80609F]/30 backdrop-blur-3xl transition-all duration-500 max-md:absolute left-0 z-1 ${!isMenuOpen && 'max-md:-translate-x-full'}`}>
+    <div className={`flex flex-col h-screen min-w-72 p-5 dark:bg-linear-to-b from-[#242124]/30 to-[#000000]/30 border-r border-[#80609F]/30 backdrop-blur-3xl transition-all duration-500 max-md:absolute left-0 z-1 ${!isMenuOpen && 'max-md:-translate-x-full'}`}>
       {/* Logo */}
       <img
         src={theme === "dark" ? assets.logo_full : assets.logo_full_dark}
@@ -41,7 +41,7 @@ const Sidebar = ({ isMenuOpen, setIsMenuOpen }) => {
       />
 
       {/* New Chat Button */}
-      <button onClick={createNewChat} className="flex justify-center items-center w-full py-2 mt-10 text-white bg-gradient-to-r from-[#A456F7] to-[#3D81F6] text-sm rounded-md cursor-pointer">
+      <button onClick={createNewChat} className="flex justify-center items-center w-full py-2 mt-10 text-white bg-linear-to-r from-[#A456F7] to-[#3D81F6] text-sm rounded-md cursor-pointer">
         <span className="mr-2 text-xl">+</span> New Chat
       </button>
 
@@ -65,12 +65,12 @@ const Sidebar = ({ isMenuOpen, setIsMenuOpen }) => {
           .filter((chat) =>
             chat.messages[0]
               ? chat.messages[0]?.content
-                  .toLowerCase()
-                  .includes(search.toLowerCase())
-              : chat.name.toLowerCase().includes(search.toLowerCase())
+                .toLowerCase()
+                .includes(search.toLowerCase())
+              : chat.name?.toLowerCase().includes(search.toLowerCase())
           )
           .map((chat) => (
-            <div onClick={()=> {navigate('/'); setSelectedChat(chat); setIsMenuOpen(false)}}
+            <div onClick={() => { navigate('/'); setSelectedChat(chat); setIsMenuOpen(false) }}
               key={chat._id}
               className="p-2 px-4 dark:bg-[#57317C]/10 border border-gray-300 dark:border-[#80609F]/15 rounded-md cursor-pointer flex justify-between group"
             >
@@ -88,7 +88,7 @@ const Sidebar = ({ isMenuOpen, setIsMenuOpen }) => {
                 src={assets.bin_icon}
                 className="hidden group-hover:block w-4 cursor-pointer not-dark:invert"
                 alt=""
-                onClick={e=> toast.promise(deleteChat(e, chat._id), {loading: 'deleting...' })}
+                onClick={e => toast.promise(deleteChat(e, chat._id), { loading: 'deleting...' })}
               />
             </div>
           ))}
@@ -155,10 +155,10 @@ const Sidebar = ({ isMenuOpen, setIsMenuOpen }) => {
           alt=""
         />
         <p className='flex-1 text-sm dark:text-primary truncate'>{user ? user.name : 'Login your account'}</p>
-        {user && <img onClick={logout} src={assets.logout_icon} className='h-5 cursor-pointer hidden not-dark:invert group-hover:block'/>}
+        {user && <img onClick={logout} src={assets.logout_icon} className='h-5 cursor-pointer hidden not-dark:invert group-hover:block' />}
       </div>
 
-      <img onClick={()=> setIsMenuOpen(false)} src={assets.close_icon} className='absolute top-3 right-3 w-5 h-5 cursor-pointer md:hidden not-dark:invert' alt="" />
+      <img onClick={() => setIsMenuOpen(false)} src={assets.close_icon} className='absolute top-3 right-3 w-5 h-5 cursor-pointer md:hidden not-dark:invert' alt="" />
     </div>
   );
 }

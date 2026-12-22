@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 import bcrypt from 'bcryptjs'
 
 const userSchema = new mongoose.Schema({
-    name: {type: String, required: true},
+    name: { type: String, required: true },
     email: { type: String, required: true, unique: true },
     password: { type: String, required: true },
     credits: { type: Number, default: 20 },
@@ -10,7 +10,7 @@ const userSchema = new mongoose.Schema({
 
 // Hash password before saving :
 userSchema.pre('save', async function (next) {
-    if(!this.isModified('password')){
+    if (!this.isModified('password')) {
         return next()
     }
     const salt = await bcrypt.genSalt(10)

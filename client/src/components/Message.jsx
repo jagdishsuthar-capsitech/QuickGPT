@@ -1,14 +1,13 @@
-import React, { useEffect } from 'react'
-import { assets } from '../assets/assets'
-import moment from 'moment'
-import Markdown from 'react-markdown'
-import Prism from 'prismjs'
+import React, { useEffect } from "react";
+import { assets } from "../assets/assets";
+import moment from "moment";
+import Markdown from "react-markdown";
+import Prism from "prismjs";
 
 const Message = ({ message }) => {
-
-  useEffect(()=>{
-    Prism.highlightAll()
-  },[message.content])
+  useEffect(() => {
+    Prism.highlightAll();
+  }, [message.content]);
 
   return (
     <div>
@@ -27,7 +26,7 @@ const Message = ({ message }) => {
           {message.isImage ? (
             <img
               src={message.content}
-              alt=""
+              alt="Generated response"
               className="w-full max-w-md mt-2 rounded-md"
             />
           ) : (
@@ -42,6 +41,6 @@ const Message = ({ message }) => {
       )}
     </div>
   );
-}
+};
 
-export default Message
+export default Message;

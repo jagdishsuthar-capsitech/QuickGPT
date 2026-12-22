@@ -16,7 +16,7 @@ export const createChat = async (req, res) => {
         }
 
         await Chat.create(chatData)
-        res.json({success: true, message: "Chat created"})
+        res.json({ success: true, message: "Chat created" })
     } catch (error) {
         res.json({ success: false, message: error.message })
     }
@@ -27,10 +27,10 @@ export const createChat = async (req, res) => {
 export const getChats = async (req, res) => {
     try {
         const userId = req.user._id
-        const chats = await Chat.find({userId}).sort({ updatedAt: -1 })
+        const chats = await Chat.find({ userId }).sort({ updatedAt: -1 })
 
 
-        res.json({ success: true, chats})
+        res.json({ success: true, chats })
     } catch (error) {
         res.json({ success: false, message: error.message })
     }
@@ -41,11 +41,13 @@ export const getChats = async (req, res) => {
 export const deleteChat = async (req, res) => {
     try {
         const userId = req.user._id
-        const {chatId} = req.body
+        const { chatId } = req.body
+        if (!chatId) return res.status(400).json({ success: false, message: "Chat ID is required" })
 
-        await Chat.deleteOne({_id: chatId, userId})
-
-
+        const result = await Chat.deleteOne({ _id: chatId, userId })
+        if (result.deletedCount === 0) {
+            return res.status(404).json({ success: false, message: "Chat not found" })
+        }
         res.json({ success: true, message: "Chat Deleted" })
     } catch (error) {
         res.json({ success: false, message: error.message })
